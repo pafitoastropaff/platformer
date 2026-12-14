@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://dn5u1xtvka8ad"]
+
+[ext_resource type="Script" uid="uid://cc36nm6y6xh8g" path="res://Scripts/UI/tutoriel.gd" id="1_b74tc"]
+[ext_resource type="PackedScene" uid="uid://gdid07nxnsir" path="res://Scenes/Personnage/Gentil/grim_soul.tscn" id="1_vrd4r"]
+[ext_resource type="PackedScene" uid="uid://mv0ot702gxeh" path="res://Scenes/Personnage/Mechant/goblin.tscn" id="3_paboc"]
+[ext_resource type="PackedScene" uid="uid://drynuxoni2a0j" path="res://Scenes/Personnage/Mechant/volant.tscn" id="4_b74tc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nd6qe"]
+size = Vector2(1698, 236)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kl6ho"]
+size = Vector2(76.33334, 255.5)
+
+[node name="Tutoriel" type="Node2D" unique_id=994455169]
+script = ExtResource("1_b74tc")
+
+[node name="sol_temporaire" type="StaticBody2D" parent="." unique_id=390516999]
+
+[node name="ColorRect" type="ColorRect" parent="sol_temporaire" unique_id=425911438]
+offset_left = -566.0
+offset_top = 147.0
+offset_right = 1136.0
+offset_bottom = 386.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sol_temporaire" unique_id=1811451619]
+position = Vector2(285, 265)
+shape = SubResource("RectangleShape2D_nd6qe")
+
+[node name="GrimSoul" parent="." unique_id=1881815129 instance=ExtResource("1_vrd4r")]
+position = Vector2(-5, 106)
+
+[node name="Camera2D" type="Camera2D" parent="GrimSoul" unique_id=1118867779]
+scale = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+
+[node name="Wall" type="Node" parent="." unique_id=1855281565]
+
+[node name="Wall1" type="StaticBody2D" parent="Wall" unique_id=867769585]
+
+[node name="ColorRect" type="ColorRect" parent="Wall/Wall1" unique_id=976724921]
+offset_left = -472.0
+offset_top = -106.0
+offset_right = -392.0
+offset_bottom = 146.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall/Wall1" unique_id=992349895]
+position = Vector2(-433, 21.5)
+shape = SubResource("RectangleShape2D_kl6ho")
+
+[node name="wall2" type="StaticBody2D" parent="Wall" unique_id=1287891754]
+scale = Vector2(1.5, 1.5)
+
+[node name="ColorRect" type="ColorRect" parent="Wall/wall2" unique_id=126435855]
+offset_left = 284.0
+offset_top = -156.0
+offset_right = 364.0
+offset_bottom = 98.66666
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall/wall2" unique_id=674395332]
+position = Vector2(324.1667, -28.666668)
+shape = SubResource("RectangleShape2D_kl6ho")
+
+[node name="wall3" type="StaticBody2D" parent="Wall" unique_id=531726658]
+position = Vector2(-718, -130)
+scale = Vector2(1.5, 1.5)
+
+[node name="ColorRect" type="ColorRect" parent="Wall/wall3" unique_id=217371714]
+offset_left = 284.0
+offset_top = -156.0
+offset_right = 364.0
+offset_bottom = 98.66666
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall/wall3" unique_id=1839179172]
+position = Vector2(324.1667, -28.666668)
+shape = SubResource("RectangleShape2D_kl6ho")
+
+[node name="Goblin" parent="." unique_id=349521490 instance=ExtResource("3_paboc")]
+position = Vector2(721, 125)
+
+[node name="Volant" parent="." unique_id=600549486 instance=ExtResource("4_b74tc")]
+position = Vector2(223, -31)
+projectile_scene = null

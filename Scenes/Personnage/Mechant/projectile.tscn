@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b0ro6ahbgsse1"]
+
+[ext_resource type="Script" uid="uid://d3kb7j26uymxv" path="res://Scenes/Personnage/Mechant/projectile.gd" id="1_fqeu8"]
+[ext_resource type="Texture2D" uid="uid://bov61xwctyhhj" path="res://asset/sprite/Ennemies/Flying Demon 2D Pixel Art/projectile.png" id="1_h36n2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8upip"]
+height = 36.021763
+
+[node name="Area2D" type="Area2D" unique_id=328390234]
+script = ExtResource("1_fqeu8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=922793990]
+texture = ExtResource("1_h36n2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=134811971]
+position = Vector2(0, 2)
+rotation = -1.5830247
+shape = SubResource("CapsuleShape2D_8upip")

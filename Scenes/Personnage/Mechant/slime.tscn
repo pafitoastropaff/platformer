@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://4fmdk4qidvl3"]
+
+[ext_resource type="Script" uid="uid://bj1vajgvc7wfv" path="res://Scripts/Ennemie/Slime Path/slime.gd" id="1_2rurw"]
+[ext_resource type="Texture2D" uid="uid://bafrgdt1rrj4o" path="res://asset/sprite/Ennemies/Slime/idle.png" id="1_jy6bp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iln86"]
+radius = 8.39312
+
+[sub_resource type="Animation" id="Animation_2rurw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_bop55"]
+resource_name = "move"
+length = 1.1
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qdcjh"]
+_data = {
+&"RESET": SubResource("Animation_2rurw"),
+&"move": SubResource("Animation_bop55")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iln86"]
+size = Vector2(24, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2rurw"]
+radius = 10.338709
+
+[node name="Slime" type="CharacterBody2D" unique_id=1309752784]
+z_index = -1
+scale = Vector2(1.5, 1.5)
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("1_2rurw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2041377707]
+texture = ExtResource("1_jy6bp")
+hframes = 12
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1944363711]
+position = Vector2(1, 3)
+shape = SubResource("CircleShape2D_iln86")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=426355952]
+libraries/ = SubResource("AnimationLibrary_qdcjh")
+autoplay = &"move"
+
+[node name="hitbox" type="Area2D" parent="." unique_id=2031426533]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=59981785]
+position = Vector2(0.66666716, 2.666667)
+shape = SubResource("RectangleShape2D_iln86")
+debug_color = Color(0.9933798, 0, 0.2452353, 0.41960785)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=596848170]
+collision_layer = 0
+collision_mask = 1
+
+[node name="Dégats" type="CollisionShape2D" parent="Area2D" unique_id=1156280102]
+position = Vector2(1, 3)
+shape = SubResource("CircleShape2D_2rurw")
+debug_color = Color(0, 0.6471578, 0.22676614, 0.41960785)
+
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

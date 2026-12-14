@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dohgnlqjkgrt3"]
+
+[ext_resource type="PackedScene" uid="uid://b2r4siqtjtrg4" path="res://Scenes/Personnage/Gentil/lambda.tscn" id="1_5oj15"]
+[ext_resource type="PackedScene" uid="uid://nc3dxeqescft" path="res://Scenes/Personnage/Gentil/samuraï.tscn" id="1_d7g8f"]
+[ext_resource type="PackedScene" uid="uid://br8m25u05rw3r" path="res://Scenes/Personnage/PNJ/Magicien.tscn" id="2_vkrth"]
+[ext_resource type="PackedScene" uid="uid://benshesririnm" path="res://Scenes/Personnage/Mechant/Ripper.tscn" id="3_5oj15"]
+[ext_resource type="PackedScene" uid="uid://coxogjj8acati" path="res://Scenes/Personnage/PNJ/Samourai.tscn" id="3_md4qi"]
+[ext_resource type="PackedScene" uid="uid://d0u2o173x2w4o" path="res://Scenes/Menu/menuPrincipale.tscn" id="5_vti60"]
+
+[node name="jeu" type="Node2D" unique_id=1454991721]
+
+[node name="Personnage" type="Node" parent="." unique_id=1790945937]
+
+[node name="Player" type="Node" parent="Personnage" unique_id=1075885952]
+
+[node name="Player_1" parent="Personnage/Player" unique_id=1697877110 instance=ExtResource("1_5oj15")]
+position = Vector2(31, -109)
+
+[node name="Samuraï" parent="Personnage/Player" unique_id=1672054375 instance=ExtResource("1_d7g8f")]
+position = Vector2(199, -157)
+
+[node name="PNJ" type="Node" parent="Personnage" unique_id=1339510747]
+
+[node name="Samouraî" parent="Personnage/PNJ" unique_id=2061126416 instance=ExtResource("3_md4qi")]
+position = Vector2(317, -99)
+
+[node name="Magicien" parent="Personnage/PNJ" unique_id=1040722050 instance=ExtResource("2_vkrth")]
+position = Vector2(134, -106)
+rotation = -0.003325755
+
+[node name="Méchant" type="Node" parent="Personnage" unique_id=2092528143]
+
+[node name="Rippeur" parent="Personnage/Méchant" unique_id=68314732 instance=ExtResource("3_5oj15")]
+position = Vector2(-61, -86)
+
+[node name="Menu" type="Node" parent="." unique_id=302594029]
+
+[node name="Menu" parent="Menu" unique_id=387180561 instance=ExtResource("5_vti60")]

@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://mv0ot702gxeh"]
+
+[ext_resource type="Script" uid="uid://dwo2qvybjucpe" path="res://Scripts/Ennemie/Goblin/goblin.gd" id="1_7reqo"]
+[ext_resource type="Texture2D" uid="uid://d16ofgla2gjh5" path="res://asset/sprite/Ennemies/goblinsword.png" id="2_xkvbq"]
+
+[sub_resource type="Animation" id="Animation_6jmrb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [34]
+}
+
+[sub_resource type="Animation" id="Animation_1oub4"]
+resource_name = "walk"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wb47p"]
+_data = {
+&"RESET": SubResource("Animation_6jmrb"),
+&"walk": SubResource("Animation_1oub4")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iln86"]
+size = Vector2(35, 54)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(35, 54)
+
+[node name="Goblin" type="CharacterBody2D" unique_id=349521490]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("1_7reqo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=945016541]
+position = Vector2(-1, 0)
+texture = ExtResource("2_xkvbq")
+hframes = 11
+vframes = 5
+frame = 34
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1614786280]
+libraries/ = SubResource("AnimationLibrary_wb47p")
+autoplay = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1289766826]
+position = Vector2(3.5, -3)
+shape = SubResource("RectangleShape2D_iln86")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=46702512]
+
+[node name="Ground" type="RayCast2D" parent="Node2D" unique_id=1340258482]
+position = Vector2(15, 20)
+collision_mask = 8
+
+[node name="Wall" type="RayCast2D" parent="Node2D" unique_id=234777465]
+position = Vector2(7, 0)
+target_position = Vector2(20, 0)
+collision_mask = 8
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(3.5, -3)
+shape = SubResource("RectangleShape2D_hitbox")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(3.5, -3)
+shape = SubResource("RectangleShape2D_hitbox")
